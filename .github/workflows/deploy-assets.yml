@@ -3,6 +3,7 @@ name: Decode binary site assets
 # The site images are committed as base64 text (demo.gif.b64, og-image.png.b64)
 # because the publishing connector only writes text. This workflow decodes them
 # back into demo.gif and og-image.png and commits the binaries to main.
+# It also sets the repository topics and enables GitHub Pages (main, / root).
 on:
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 jobs:
   decode:
@@ -32,3 +34,22 @@ jobs:
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Decode demo.gif and og-image.png from base64"
           git push
+      - name: Set repository topics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT repos/${{ github.repository }}/topics \
+            -f 'names[]=gamedev' -f 'names[]=sfx-generator' -f 'names[]=sound-effects' \
+            -f 'names[]=chiptune' -f 'names[]=retro-audio' -f 'names[]=unity' \
+            -f 'names[]=godot' -f 'names[]=indiedev' -f 'names[]=web-audio' -f 'names[]=game-tools' \
+            && echo "topics set" || echo "topics failed"
+      - name: Enable GitHub Pages (main / root)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api repos/${{ github.repository }}/pages >/dev/null 2>&1; then
+            echo "Pages already enabled"
+            gh api repos/${{ github.repository }}/pages || true
+          else
+            gh api -X POST repos/${{ github.repository }}/pages -f 'source[branch]=main' -f 'source[path]=/' && echo "Pages enabled" || echo "Pages enable failed"
+          fi
