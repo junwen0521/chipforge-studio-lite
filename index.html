@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 8-Bit Sound Effect Generator — ChipForge Studio Lite | Retro Game SFX &amp; Unity SFX Generator Online</title>
+  <meta name="description" content="Free 8 bit sound effect generator that runs in your browser. Make retro game SFX, pixel art sound effects, lasers, explosions, jumps, coins and UI clicks, preview the waveform live, and download a free 16-bit WAV. Pro adds 44.1 kHz WAV, 5x variation packs and a Unity SFX generator editor package." />
+  <meta name="keywords" content="free 8 bit sound effect generator, retro game sfx generator online, unity sfx generator, pixel art sound effects generator, chiptune sound effects, 8-bit sfx maker, game sound generator" />
+  <meta name="author" content="Zhang Jun Wen" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://junwen0521.github.io/chipforge-studio-lite/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ChipForge Studio Lite" />
+  <meta property="og:title" content="ChipForge Studio Lite — Free 8-Bit &amp; Retro Game SFX Generator" />
+  <meta property="og:description" content="Free online retro game SFX generator: 8 free presets, multi-layer synth, live waveform and spectrum, free 22.05 kHz WAV export. Pro adds 36 presets, 44.1 kHz WAV, 5x variation ZIP and a Unity Editor package." />
+  <meta property="og:image" content="https://junwen0521.github.io/chipforge-studio-lite/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://junwen0521.github.io/chipforge-studio-lite/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ChipForge Studio Lite — Free 8-Bit &amp; Retro Game SFX Generator" />
+  <meta name="twitter:description" content="Free 8 bit sound effect generator and pixel art sound effects generator online. Live preview and free WAV export; Pro adds variation packs and a Unity SFX generator package." />
+  <meta name="twitter:image" content="https://junwen0521.github.io/chipforge-studio-lite/og-image.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141a2b%22/><rect x=%228%22 y=%228%22 width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%2322d3ee%22/><rect x=%2212%22 y=%2212%22 width=%228%22 height=%228%22 rx=%221.5%22 fill=%22%23141a2b%22/><path d=%22M12 3v4M20 3v4M12 25v4M20 25v4M3 12h4M3 20h4M25 12h4M25 20h4%22 stroke=%22%23a78bfa%22 stroke-width=%222%22/></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ChipForge Studio Lite",
+    "url": "https://junwen0521.github.io/chipforge-studio-lite/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (web browser)",
+    "description": "Free 8 bit sound effect generator and retro game SFX generator online with 8 free presets, multi-layer synthesis, live waveform and spectrum visualizers and free 16-bit WAV export.",
+    "image": "https://junwen0521.github.io/chipforge-studio-lite/og-image.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Zhang Jun Wen" }
+  }
+  </script>
+</head>
+<body class="lite">
+  <div class="promo-banner" id="promoBanner">
+    <span class="promo-text"><strong>ChipForge Studio Lite</strong> · Free browser edition — 8 free presets, live preview &amp; free 22.05 kHz WAV export.</span>
+    <a class="promo-cta" id="bannerCta" href="https://wuyoung.gumroad.com/l/xarptr" target="_blank" rel="noopener">Get ChipForge Studio Pro ($4.99 one-time — 36 Presets, 44.1 kHz WAV, 5x Variation ZIP, Unity Editor Package)</a>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><rect x="7" y="7" width="18" height="18" rx="3" fill="#22d3ee"/><rect x="12" y="12" width="8" height="8" rx="1.5" fill="#0d1220"/><path d="M11 2v4M21 2v4M11 26v4M21 26v4M2 11h4M2 21h4M26 11h4M26 21h4" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">ChipForge Studio <span class="lite-tag">Lite</span> <span class="ver">Free Browser Edition</span></div>
+        <div class="brand-sub">Procedural Multi-Layer Indie Game SFX Generator • 100% Offline-Friendly, No Upload</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnPlay" class="btn btn-play" title="Play current SFX (Space)">▶ Play</button>
+      <button id="btnStop" class="btn" title="Stop playback">■ Stop</button>
+      <label class="chk" title="Loop playback"><input id="chkAutoLoop" type="checkbox" /> Loop</label>
+      <span class="divider"></span>
+      <button id="btnRandomSeed" class="btn" title="New random seed">⟳ Seed</button>
+      <span class="divider"></span>
+      <button id="btnExportWav" class="btn btn-primary" title="Free single WAV export (22,050 Hz, 16-bit PCM)">⬇ WAV <span class="free-tag">22.05 kHz</span></button>
+      <button id="btnExportWavHd" class="btn pro-btn" title="44,100 Hz HD WAV — Pro feature">HD WAV <span class="pro-badge">Pro</span></button>
+      <button id="btnExportJson" class="btn pro-btn" title=".chipforge.json preset export — Pro feature">JSON <span class="pro-badge">Pro</span></button>
+      <button id="btnExportPack" class="btn pro-btn" title="5x Variation Pack ZIP — Pro feature">5x Variation Pack <span class="pro-badge">Pro</span></button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar sidebar-left">
+      <section class="panel panel-presets">
+        <div class="panel-header">
+          <span>Presets · 8 Free + 28 Pro</span>
+          <span class="badge">Lite</span>
+        </div>
+        <input id="presetSearch" class="search" type="search" placeholder="Search presets…" />
+        <div id="presetList" class="preset-list"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div>
+          <div id="sfxName" class="sfx-name">Laser Shot</div>
+          <div id="sfxMeta" class="sfx-meta">Action / Combat</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-k">Duration</span><span id="statDur" class="stat-v">0.00 s</span></div>
+          <div class="stat"><span class="stat-k">Peak</span><span id="statPeak" class="stat-v">0.0 dB</span></div>
+          <div class="stat"><span class="stat-k">RMS</span><span id="statRms" class="stat-v">0.0 dB</span></div>
+          <div class="stat"><span class="stat-k">Samples</span><span id="statSamples" class="stat-v">0</span></div>
+        </div>
+      </div>
+
+      <div class="viz-wrap">
+        <canvas id="waveCanvas" class="viz" width="1200" height="300"></canvas>
+        <div class="viz-label">Waveform</div>
+      </div>
+      <div class="viz-wrap viz-small">
+        <canvas id="specCanvas" class="viz" width="1200" height="170"></canvas>
+        <div class="viz-label">Frequency Spectrum</div>
+      </div>
+
+      <div class="panel-row">
+        <section class="panel">
+          <div class="panel-header"><span>Master Bus &amp; Output</span></div>
+          <div class="grid2" id="masterControls">
+            <label class="ctl"><span>Name</span><input id="mName" type="text" maxlength="48" /></label>
+            <label class="ctl"><span>Seed</span><input id="mSeed" type="number" min="0" max="4294967295" step="1" /></label>
+            <label class="ctl"><span>Duration (s)</span><input id="mDuration" type="number" min="0.02" max="10" step="0.01" /></label>
+            <label class="ctl"><span>Sample Rate</span>
+              <select id="mSampleRate"><option value="22050">22,050 Hz (Lite)</option><option value="44100">44,100 Hz HD — Pro</option></select>
+            </label>
+            <label class="ctl"><span>Master Gain <b id="vMasterGain"></b></span><input id="mMasterGain" type="range" min="0" max="2" step="0.01" /></label>
+            <label class="ctl"><span>Fade In (ms)</span><input id="mFadeIn" type="number" min="0" max="2000" step="1" /></label>
+            <label class="ctl"><span>Fade Out (ms)</span><input id="mFadeOut" type="number" min="0" max="2000" step="1" /></label>
+            <label class="ctl"><span>Loop Crossfade (ms)</span><input id="mLoopXf" type="number" min="0" max="2000" step="1" /></label>
+            <div class="ctl-checks">
+              <label class="chk"><input id="mSoftClip" type="checkbox" /> Soft-clip limiter</label>
+              <label class="chk"><input id="mNormalize" type="checkbox" /> Normalize −1 dB</label>
+              <label class="chk"><input id="mLoop" type="checkbox" /> Seamless loop</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel-variations">
+          <div class="panel-header"><span>Batch Variation Generator</span><span class="pro-badge">Pro</span></div>
+          <div class="var-controls">
+            <label class="ctl grow"><span>Variation Spread <b id="vSpread"></b></span><input id="mSpread" type="range" min="0" max="100" step="1" /></label>
+            <button id="btnMutate" class="btn" title="Mutate current SFX into a subtle deterministic variation">✦ Mutate</button>
+            <button id="btnGenVars" class="btn" title="Preview 5 variations">Preview 5x</button>
+          </div>
+          <div id="varGrid" class="var-grid"></div>
+          <button id="btnExportPack2" class="btn btn-primary btn-block pro-btn">⬇ Export 5x Variation Pack (ZIP) <span class="pro-badge">Pro</span></button>
+          <div class="hint">Pro: sfx_01.wav … sfx_05.wav + manifest.json + .chipforge.json • deterministic per seed</div>
+        </section>
+      </div>
+      <div id="statusBar" class="status">Ready — free Lite edition. Everything is synthesized locally in your browser.</div>
+    </section>
+
+    <aside class="sidebar sidebar-right">
+      <section class="panel">
+        <div class="panel-header">
+          <span>Layer Stack (max 4)</span>
+          <div class="btn-group">
+            <button id="btnLayerAdd" class="btn-xs" title="Add layer">+ Add</button>
+            <button id="btnLayerDup" class="btn-xs" title="Duplicate layer">Dup</button>
+            <button id="btnLayerDel" class="btn-xs btn-danger" title="Delete layer">✕</button>
+          </div>
+        </div>
+        <div id="layerTabs" class="layer-tabs"></div>
+      </section>
+      <section class="panel panel-layer-editor">
+        <div class="panel-header"><span id="layerTitle">Layer 1</span></div>
+        <div id="layerEditor" class="layer-editor"></div>
+      </section>
+      <section class="panel pro-card">
+        <div class="panel-header"><span>Unity Editor Package</span><span class="pro-badge">Pro</span></div>
+        <p class="pro-card-text">One-click Bake WAV + 5x Variations directly inside Unity 2022.3 LTS+ — Editor-only, zero runtime bloat.</p>
+        <button id="btnUnityPro" class="btn pro-btn btn-block">Unlock Unity Package <span class="pro-badge">Pro</span></button>
+      </section>
+    </aside>
+  </main>
+
+  <section class="seo-section" id="about">
+    <div class="seo-grid">
+      <div class="seo-copy">
+        <h1>Free 8-Bit Sound Effect Generator</h1>
+        <p><strong>ChipForge Studio Lite</strong> is a free <em>retro game SFX generator online</em>. Pick a preset, stack and shape up to 4 synth layers, watch the live waveform and frequency spectrum, and download a 16-bit PCM WAV for your game — no install, no sign-up, and nothing is uploaded.</p>
+        <h2>Pixel art sound effects generator</h2>
+        <p>Start from <em>Laser Shot</em>, <em>Heavy Explosion</em>, <em>Crisp Jump</em> or <em>Coin Chime</em>, then use square waves with adjustable duty cycle, pulse, retro LFSR / metallic noise and the bitcrusher to get crunchy <em>pixel art sound effects</em> and 8-bit style blips.</p>
+        <h2>Unity SFX generator &amp; batch variations</h2>
+        <p>The free Lite edition includes 8 presets and single WAV export at 22,050 Hz. <strong>ChipForge Studio Pro</strong> adds all 36 presets, 44,100 Hz HD WAV export, <code>.chipforge.json</code> preset export, 5x Batch Variation Pack ZIP files so repeated sounds never feel repetitive, the offline desktop app, and a <em>Unity SFX generator</em> Editor package (Unity 2022.3 LTS+) with <strong>one-click Bake WAV + 5x Variations</strong>.</p>
+        <p><a class="promo-cta" id="seoCta" href="https://wuyoung.gumroad.com/l/xarptr" target="_blank" rel="noopener">Get ChipForge Studio Pro ($4.99 one-time — 36 Presets, 44.1 kHz WAV, 5x Variation ZIP, Unity Editor Package)</a></p>
+      </div>
+      <figure class="seo-demo">
+        <img src="demo.gif" width="800" height="450" alt="ChipForge Studio demo: laser shot, coin chime, heavy explosion and portal hum sound effects with animated waveforms" loading="lazy" />
+        <figcaption>ChipForge Studio — procedural multi-layer game sound effects</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="more-tools">
+      <span class="more-title">More Indie Dev Tools:</span>
+      <a href="https://wuyoung.gumroad.com/l/vzuip" target="_blank" rel="noopener">BurstFX Studio ($5.99)</a>
+      <span class="sep">·</span>
+      <a href="https://junwen0521.github.io/burstfx-studio-lite/" target="_blank" rel="noopener">BurstFX Studio Lite (free)</a>
+      <span class="sep">·</span>
+      <a href="https://wuyoung.gumroad.com/l/mywqtl" target="_blank" rel="noopener">RetroCrunch ($3.99)</a>
+      <span class="sep">·</span>
+      <a href="https://junwen0521.github.io/retrocrunch-lite/" target="_blank" rel="noopener">RetroCrunch Lite (free)</a>
+      <span class="sep">·</span>
+      <a href="https://wuyoung.gumroad.com/l/dnijz" target="_blank" rel="noopener">Creator Looks Free 10-LUT Pack ($0+)</a>
+    </div>
+    <div class="copyright">Copyright (c) 2026 Zhang Jun Wen · <a href="https://github.com/junwen0521/chipforge-studio-lite" target="_blank" rel="noopener">Source on GitHub</a></div>
+  </footer>
+
+  <div id="proModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <div class="modal">
+      <button id="proModalClose" class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-kicker">ChipForge Studio Pro</div>
+      <h2 id="proModalTitle">Unlock this Pro feature</h2>
+      <p id="proModalReason" class="modal-reason"></p>
+      <ul class="modal-list">
+        <li>All 36 presets across 6 categories (28 more than Lite)</li>
+        <li>44,100 Hz HD 16-bit WAV export</li>
+        <li>5x Batch Variation Pack ZIP + manifest</li>
+        <li><code>.chipforge.json</code> preset export &amp; import</li>
+        <li>Offline desktop HTML5 app</li>
+        <li>Unity Editor package: One-click Bake WAV + 5x Variations</li>
+      </ul>
+      <a id="proModalCta" class="promo-cta modal-cta" href="https://wuyoung.gumroad.com/l/xarptr" target="_blank" rel="noopener">Get ChipForge Studio Pro ($4.99 one-time — 36 Presets, 44.1 kHz WAV, 5x Variation ZIP, Unity Editor Package)</a>
+      <button id="proModalDismiss" class="btn modal-dismiss">Continue with Lite</button>
+    </div>
+  </div>
+
+  <script src="synth.js"></script>
+  <script src="presets.js"></script>
+  <script src="wav.js"></script>
+  <script src="zip.js"></script>
+  <script src="lite.js"></script>
+</body>
+</html>
